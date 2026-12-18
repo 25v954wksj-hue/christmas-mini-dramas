@@ -3,36 +3,37 @@
 Short-form video lives or dies in the first second, and every frozen frame loses viewers. This guide is the detail behind PLAYBOOK.md Sections 2, 6 and 7c.
 
 ## 1. Hook formulas for S01 (pick one)
-1. **Shock line:** "He's not dead. He's downstairs."
-2. **Threat:** "Open the door or she dies."
-3. **Reveal mid-action:** a hand rips off a mask. No line needed.
-4. **Impossible question:** "Why is my name on that grave?"
-5. **Caught in the act:** "Put the knife down. Slowly." (the line, not the motion)
-6. **Countdown:** "We have ten seconds. Run."
-7. **Betrayal:** "You told them where I was?"
-8. **Wrong-place reaction:** an extreme close-up of eyes going wide, then a snap zoom.
+1. **Shock line:** "Nobody open that box!"
+2. **Confession:** "I burned it. All of it."
+3. **Impossible question:** "Why are there two Santas?"
+4. **Caught in the act:** "Put the cookie down."
+5. **Countdown:** "Ten minutes. Forty presents. Go."
+6. **Wrong-place reaction:** an extreme close-up of eyes going wide at something off-screen.
+7. **Physical comedy mid-fall:** a dive, a slip on ice, a tree toppling.
 
 Never open on a landscape, a character walking in, a title card or a calm conversation.
 
 ## 2. Verb bank (use these)
-slams · grabs · whirls · snaps · lunges · shoves · rips · hurls · ducks · bolts · freezes · smashes · yanks · spins · drops · flinches · stumbles · kicks · catches · seizes · jerks · bursts · charges · recoils
+slams · grabs · whirls · snaps · lunges · shoves · rips · hurls · ducks · bolts · freezes · smashes · yanks · spins · drops · flinches · stumbles · kicks · catches · seizes · jerks · bursts · charges · recoils · dives · slips · topples · scrambles · gasps · beams
 
 ## 3. Banned words (they create dead air)
 slowly · gradually · pauses · a beat · a long beat · lingers · takes a moment · contemplates · gazes · drifts · settles · stares for a while · slow motion · fade in · fade out · establishing shot · calmly walks in
 
+Banned delivery words (they change the generated voice): shouting · yelling · screaming · whispering · laughing · giggling · crying · sobbing · out of breath · panting · singing · humming · mumbling · muttering · excitedly · in a funny voice
+
 ## 4. Rhythm patterns
 - Default generation length: **4 s** with no dialogue, **5 s** with dialogue.
-- Trimmed target: **2.5–3.5 s** per shot. Hook and payoff may run to 4 s.
+- Trimmed target: **2.5–3.5 s** per shot. Hook, heart beat and payoff may run to 4 s.
 - Vary framing so cuts feel energetic: ECU → MCU → WS → OTS → CU → ECU…
 - Put a no-dialogue action shot after every one or two dialogue shots.
 - Twist at about 70% of the runtime. The final shot ends on the punchline or cliffhanger.
 
 ## 5. Dialogue rules
-- One speaker per shot. Name them and say "only [Name] speaks".
-- 8 words max (about 2.5 s spoken fast).
-- The line starts "immediately, within the first half-second".
-- Write the line in double quotes, exactly as it should be spoken.
-- Set a fast tone: sharp, clipped, breathless, snapping, urgent.
+- One speaker per shot. Put the speaker's Short Tag right before the quote; any listener gets a silent action and "lips closed and does not speak".
+- 4–8 words per line (about 2.5 s spoken fast).
+- The line comes "after one quick breath", never on frame 1, so lip sync has something to lock onto. Motion still starts on frame 1. In the edit, cut in at the first frame of motion or 0.1 s before the first word, whichever is earlier: that removes the breath.
+- Write the line in double quotes, exactly as it should be spoken. Only the Sound line follows the quote.
+- Set the tone with one delivery tag from PLAYBOOK Section 6 and put big emotion in the face-emotion word and the action, not the voice.
 
 ## 6. Dead-air trim procedure (VideoExpress timeline)
 

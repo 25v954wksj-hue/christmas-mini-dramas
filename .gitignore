@@ -4,6 +4,10 @@ private/
 *.mov
 *.png
 *.jpg
+*.jpeg
+*.heic
+*.webp
+*.gif
 *.wav
 *.mp3
 !assets/thumbnail/*.png

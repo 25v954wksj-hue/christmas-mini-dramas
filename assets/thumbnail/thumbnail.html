@@ -3,69 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Mini Dramas</title>
+<title>3D Cartoon Mini Dramas</title>
 <style>
-  :root{--bg:#0b0a12;--ink:#f5efe6;--amber:#ffb347;--ember:#ff5a36;--cool:#4fb3ff;}
-  html,body{margin:0;background:var(--bg);height:100%;overflow:hidden}
+  :root{--night:#0b1633;--cranberry:#c8283f;--pine:#1f7a52;--gold:#f2b84b;--cream:#f7ecd9;}
+  html,body{margin:0;background:var(--night);height:100%;overflow:hidden}
   canvas{display:block;width:100vw;height:100vh}
 </style>
 </head>
 <body>
 <canvas id="c" width="1200" height="630"></canvas>
 <script>
-// Abstract "AI Mini Dramas" hook: a drifting strip of story frames, a lantern pulse,
-// and a tension line that spikes like an emotional arc. Deterministic: pass ?t=seconds
-// to render a specific moment (used for PNG/GIF capture).
+// Abstract "3D Cartoon Mini Dramas" hook: a snowy Christmas night, a drifting strip of
+// story frames (a gentle sway) with rounded cartoon characters, a warm fireplace glow and a twinkling
+// string of fairy lights. Loops every 3.6 s. Deterministic: pass ?t=seconds to render
+// a specific moment (used for PNG/GIF/MP4 capture).
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-const W=cv.width,H=cv.height;
+const W=cv.width,H=cv.height,LOOP=3.6,TAU=Math.PI*2;
 const qs=new URLSearchParams(location.search);
 const fixedT=qs.has('t')?parseFloat(qs.get('t')):null;
-const TITLE=qs.get('title')||'REALISTIC MINI DRAMAS';
-const SUB=qs.get('sub')||'one night · nine shots · 45 seconds';
+const TITLE=qs.get('title')||'3D CARTOON MINI DRAMAS';
+const SUB=qs.get('sub')||'your photo · a 3D Christmas mini drama · 45 seconds';
+// Christmas palette: cranberry red, pine green, warm gold, cream, deep blue night
+const PAL={cranberry:[200,40,63],pine:[31,122,82],gold:[242,184,75],cream:[247,236,217],blue:[22,44,96]};
+function rgba(c,a){return `rgba(${c[0]},${c[1]},${c[2]},${a})`;}
 function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
-const frames=[];for(let i=0;i<14;i++)frames.push({w:150+rnd(i)*60,h:84+rnd(i+9)*40,hue:[28,20,205,38,12,210][i%6],ph:rnd(i+3)*6.28});
-function arcY(x){ // emotional arc: calm → dread → spikes → climax → relief
-  const u=x/W; const base=Math.sin(u*Math.PI)*0.35;
-  const spikes=Math.max(0,Math.sin(u*31)*Math.sin(u*7))*Math.min(1,u*2.2)*(1-Math.pow(u,6));
-  return base+spikes*0.55;
+const FRAME_BG=[PAL.cranberry,PAL.pine,PAL.blue,PAL.gold,PAL.pine,PAL.cranberry];
+const OUTFIT=[PAL.cream,PAL.cranberry,PAL.gold,PAL.pine,PAL.cranberry,PAL.cream];
+const frames=[];for(let i=0;i<14;i++)frames.push({w:170+rnd(i)*40,h:118+rnd(i+9)*24,bg:FRAME_BG[i%6],ph:rnd(i+3)*TAU,hat:i%4===1,n:1+(i%3===0?1:0)});
+const flakes=[];for(let i=0;i<170;i++)flakes.push({x:rnd(i+50)*W,y:rnd(i+400)*(H+30),r:0.8+rnd(i+900)*2.6,sw:6+rnd(i+77)*16,ph:rnd(i+13)*TAU,k:1+(rnd(i+21)>0.7?1:0)});
+// one rounded cartoon character: big round head, ears, soft rounded body
+function character(cx,base,s,outfit,hat,bob){
+  const y=base-bob;
+  ctx.fillStyle=rgba(outfit,0.95);
+  ctx.beginPath();ctx.roundRect(cx-17*s,y-30*s,34*s,30*s,[14*s,14*s,4*s,4*s]);ctx.fill();
+  ctx.fillStyle='rgba(12,14,30,0.9)';
+  ctx.beginPath();ctx.arc(cx,y-46*s,17*s,0,TAU);ctx.fill();
+  ctx.beginPath();ctx.arc(cx-16*s,y-46*s,5*s,0,TAU);ctx.arc(cx+16*s,y-46*s,5*s,0,TAU);ctx.fill();
+  // eyes catching the light
+  ctx.fillStyle=rgba(PAL.cream,0.9);
+  ctx.beginPath();ctx.arc(cx-6*s,y-48*s,3.2*s,0,TAU);ctx.arc(cx+6*s,y-48*s,3.2*s,0,TAU);ctx.fill();
+  if(hat){ // generic Santa hat
+    ctx.fillStyle=rgba(PAL.cranberry,1);
+    ctx.beginPath();ctx.moveTo(cx-17*s,y-56*s);ctx.quadraticCurveTo(cx-2*s,y-86*s,cx+22*s,y-70*s);ctx.lineTo(cx+15*s,y-56*s);ctx.closePath();ctx.fill();
+    ctx.fillStyle=rgba(PAL.cream,1);
+    ctx.beginPath();ctx.roundRect(cx-19*s,y-60*s,38*s,8*s,4*s);ctx.fill();
+    ctx.beginPath();ctx.arc(cx+23*s,y-70*s,5*s,0,TAU);ctx.fill();
+  }
 }
 function draw(t){
+  const p=(t%LOOP)/LOOP; // loop phase 0..1
   ctx.clearRect(0,0,W,H);
-  // background vignette
-  const g=ctx.createRadialGradient(W*0.55,H*0.45,40,W*0.5,H*0.5,W*0.75);
-  g.addColorStop(0,'#1a1426');g.addColorStop(1,'#07060c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  // lantern pulse
-  const pulse=0.75+0.25*Math.sin(t*2.1);
-  const lg=ctx.createRadialGradient(W*0.72,H*0.42,0,W*0.72,H*0.42,260*pulse);
-  lg.addColorStop(0,'rgba(255,179,71,0.55)');lg.addColorStop(0.5,'rgba(255,90,54,0.18)');lg.addColorStop(1,'rgba(0,0,0,0)');
+  // deep blue winter night
+  const g=ctx.createRadialGradient(W*0.6,H*0.45,40,W*0.5,H*0.5,W*0.8);
+  g.addColorStop(0,'#1b2e63');g.addColorStop(1,'#060c20');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // warm fireplace glow
+  const pulse=0.85+0.15*Math.sin(p*TAU*2);
+  const lg=ctx.createRadialGradient(W*0.76,H*0.5,0,W*0.76,H*0.5,300*pulse);
+  lg.addColorStop(0,'rgba(242,184,75,0.6)');lg.addColorStop(0.5,'rgba(200,40,63,0.22)');lg.addColorStop(1,'rgba(0,0,0,0)');
   ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);
-  // drifting film strip
-  ctx.save();ctx.translate(0,H*0.56);ctx.rotate(-0.07);
-  const speed=38;let x=-((t*speed)%260)-200;
-  ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(-200,-90,W+500,180);
+  // far snow (behind the strip)
+  for(let i=0;i<flakes.length;i+=2)flake(flakes[i],p,0.45);
+  // drifting story strip
+  ctx.save();ctx.translate(0,H*0.6);ctx.rotate(-0.06);
+  const x=-150-Math.sin(p*TAU)*40; // gentle sway, seamless over the loop
+  ctx.fillStyle='rgba(4,8,22,0.6)';ctx.beginPath();ctx.roundRect(-220,-96,W+520,192,18);ctx.fill();
   for(let i=0;i<16;i++){const f=frames[i%frames.length];const fx=x+i*260;
-    const glow=0.5+0.5*Math.sin(t*1.7+f.ph);
-    ctx.fillStyle=`hsla(${f.hue},70%,${18+glow*14}%,1)`;ctx.fillRect(fx,-f.h/2,f.w,f.h);
-    const fg=ctx.createLinearGradient(fx,-f.h/2,fx+f.w,f.h/2);fg.addColorStop(0,`hsla(${f.hue},85%,60%,${0.35*glow})`);fg.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=fg;ctx.fillRect(fx,-f.h/2,f.w,f.h);
-    // silhouette hint: two figures / one figure
-    ctx.fillStyle='rgba(8,6,12,0.85)';
-    const n=1+(i%3===0?1:0);for(let k=0;k<n;k++){const cx=fx+f.w*(0.3+k*0.4),cy=f.h/2;ctx.beginPath();ctx.arc(cx,cy-30,9,0,6.28);ctx.fill();ctx.fillRect(cx-12,cy-22,24,22);}
-    // sprocket holes
-    ctx.fillStyle='rgba(245,239,230,0.14)';for(let s=0;s<6;s++){ctx.fillRect(fx+10+s*40,-82,14,9);ctx.fillRect(fx+10+s*40,73,14,9);}
+    const glow=0.5+0.5*Math.sin(p*TAU*2+f.ph);
+    ctx.save();ctx.beginPath();ctx.roundRect(fx,-f.h/2,f.w,f.h,16);ctx.clip();
+    const bg=ctx.createLinearGradient(fx,-f.h/2,fx,f.h/2);
+    bg.addColorStop(0,rgba(f.bg,0.55+0.25*glow));bg.addColorStop(1,'rgba(10,14,34,0.95)');
+    ctx.fillStyle=bg;ctx.fillRect(fx,-f.h/2,f.w,f.h);
+    // warm bokeh inside each frame
+    for(let b=0;b<4;b++){const bx=fx+f.w*(0.15+0.23*b),by=-f.h/2+16+rnd(i*7+b)*20;
+      ctx.fillStyle=rgba(PAL.gold,0.18+0.2*glow*rnd(b+i));ctx.beginPath();ctx.arc(bx,by,5+rnd(b+i*3)*5,0,TAU);ctx.fill();}
+    // snowy floor
+    ctx.fillStyle=rgba(PAL.cream,0.22);ctx.beginPath();ctx.ellipse(fx+f.w/2,f.h/2+6,f.w*0.6,22,0,0,TAU);ctx.fill();
+    // rounded cartoon characters: one or two per frame
+    for(let k=0;k<f.n;k++){const cx=fx+f.w*(f.n===1?0.5:0.3+k*0.4);
+      const bob=Math.abs(Math.sin(p*TAU*2+f.ph+k))*4;
+      character(cx,f.h/2-6,1.25,OUTFIT[(i+k*3)%6],f.hat&&k===0,bob);}
+    ctx.restore();
+    ctx.strokeStyle=rgba(PAL.gold,0.35);ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(fx,-f.h/2,f.w,f.h,16);ctx.stroke();
   }
   ctx.restore();
-  // tension line (heartbeat / emotional arc)
-  ctx.save();ctx.lineWidth=3;ctx.strokeStyle='rgba(79,179,255,0.9)';ctx.shadowColor='rgba(79,179,255,0.8)';ctx.shadowBlur=14;
-  ctx.beginPath();const reveal=Math.min(1,(t%9)/7.5);
-  for(let px=0;px<=W*reveal;px+=4){const y=H*0.84-arcY(px)*140-Math.sin(t*5+px*0.05)*2;px===0?ctx.moveTo(px,y):ctx.lineTo(px,y);}ctx.stroke();ctx.restore();
+  // string of fairy lights along the bottom
+  ctx.save();ctx.strokeStyle='rgba(20,40,30,0.9)';ctx.lineWidth=2;ctx.beginPath();
+  const ly=u=>H*0.9-Math.sin(u*Math.PI*3)*16+(u*u)*6;
+  for(let px=0;px<=W;px+=6){const y=ly(px/W);px===0?ctx.moveTo(px,y):ctx.lineTo(px,y);}ctx.stroke();
+  const BULB=[PAL.cranberry,PAL.gold,PAL.pine,PAL.cream];
+  for(let b=0;b<26;b++){const bx=24+b*44.5,by=ly(bx/W)+8;const tw=0.55+0.45*Math.sin(p*TAU*3+b*1.7);
+    const c=BULB[b%4];ctx.shadowColor=rgba(c,0.9);ctx.shadowBlur=18*tw;
+    ctx.fillStyle=rgba(c,0.55+0.45*tw);ctx.beginPath();ctx.ellipse(bx,by,5,7,0,0,TAU);ctx.fill();}
+  ctx.restore();
+  // near snow (in front)
+  for(let i=1;i<flakes.length;i+=2)flake(flakes[i],p,0.9);
   // title
-  ctx.save();ctx.fillStyle='#f5efe6';ctx.font='700 64px "Helvetica Neue",Arial,sans-serif';ctx.letterSpacing='6px';
-  ctx.shadowColor='rgba(0,0,0,0.8)';ctx.shadowBlur=18;ctx.fillText(TITLE,70,150);
-  ctx.font='400 26px "Helvetica Neue",Arial,sans-serif';ctx.letterSpacing='4px';ctx.fillStyle='rgba(255,179,71,0.95)';ctx.fillText(SUB,72,196);
-  ctx.font='600 22px "Helvetica Neue",Arial,sans-serif';ctx.letterSpacing='3px';ctx.fillStyle='rgba(245,239,230,0.7)';ctx.fillText('AI VIDEO WORKFLOW',72,H-52);ctx.restore();
-  // grain
-  const img=ctx.getImageData(0,0,W,H),d=img.data;for(let i=0;i<d.length;i+=16){const n=(rnd(i+t*7)-0.5)*18;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}ctx.putImageData(img,0,0);
+  ctx.save();ctx.fillStyle='#f7ecd9';ctx.font='800 62px "Avenir Next","Helvetica Neue",Arial,sans-serif';ctx.letterSpacing='5px';
+  ctx.shadowColor='rgba(0,0,0,0.75)';ctx.shadowBlur=18;ctx.fillText(TITLE,70,148);
+  ctx.font='500 26px "Avenir Next","Helvetica Neue",Arial,sans-serif';ctx.letterSpacing='3px';ctx.fillStyle='rgba(242,184,75,0.97)';ctx.fillText(SUB,72,194);
+  ctx.font='600 20px "Avenir Next","Helvetica Neue",Arial,sans-serif';ctx.letterSpacing='3px';ctx.fillStyle='rgba(247,236,217,0.75)';ctx.fillText('AI VIDEO WORKFLOW',72,H-76);ctx.restore();
+  // light grain
+  const img=ctx.getImageData(0,0,W,H),d=img.data;for(let i=0;i<d.length;i+=16){const n=(rnd(i+Math.floor(p*36)*7)-0.5)*10;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}ctx.putImageData(img,0,0);
+}
+// snow falls one full wrap per loop (twice for fast flakes) so the 3.6 s loop is seamless
+function flake(f,p,a){
+  const span=H+30,y=((f.y+p*span*f.k)%span)-15;
+  const xx=f.x+Math.sin(p*TAU+f.ph)*f.sw;
+  ctx.fillStyle=`rgba(247,236,217,${a*(0.45+f.r/5)})`;ctx.beginPath();ctx.arc(xx,y,f.r,0,TAU);ctx.fill();
 }
 if(fixedT!==null){draw(fixedT);window.__done=true;}
 else{let s=performance.now();(function loop(){draw((performance.now()-s)/1000);requestAnimationFrame(loop);})();}
