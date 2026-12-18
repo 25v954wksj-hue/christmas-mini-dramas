@@ -14,7 +14,7 @@ Earlier versions of this workflow shipped a Python CLI, tests and an audit-first
 1. **Turn on Full access:** ChatGPT **Settings → General → Permissions → Full access**, then choose **Full access** in the chat's permissions menu (Settings only adds it to the menu). Mac: allow Screen Recording and Accessibility if asked. Details in [CHATGPT_SETUP.md](../CHATGPT_SETUP.md).
 2. Open a **new chat** with Full access selected and Agent/browser mode available.
 3. Paste the **short prompt** from `SYSTEM_PROMPT.md` (everything below the line, about 3,700 characters). Its first message repeats the Full access NOTE and asks for your photo, story and (optional) style, theme, co-star and length. Style is 3D cartoon unless you name another (Realistic, Anime, Comic book, Watercolor, 2D cartoon, or any look).
-4. The AI opens the full `PLAYBOOK.md` from GitHub in its browser (`https://raw.githubusercontent.com/ai-playbooks/3d-cartoon-mini-dramas/main/PLAYBOOK.md`). It's public, so no login is needed.
+4. The AI opens the full `PLAYBOOK.md` from GitHub in its browser (`https://raw.githubusercontent.com/ai-playbooks/christmas-mini-dramas/main/PLAYBOOK.md`). It's public, so no login is needed.
 5. Sign in to VideoExpress, or accept its one-time Terms screen or Consistent Character disclaimer, when asked, then reply `done`.
 
 ### ChatGPT Atlas / a connected Chrome browser
@@ -41,7 +41,7 @@ If your platform limits instruction length, for example a custom GPT's instructi
 | Symptom | Fix |
 |---|---|
 | ChatGPT: "process launcher failed" / "process security error" / "file read is failing" | Full access isn't selected for this chat. Settings → General → Permissions → Full access, then pick Full access in the chat's permissions menu, then reply `done`. |
-| AI can't open GitHub | It falls back to the essentials built into the prompt. Or reply: `Open https://github.com/ai-playbooks/3d-cartoon-mini-dramas/blob/main/PLAYBOOK.md instead.` |
+| AI can't open GitHub | It falls back to the essentials built into the prompt. Or reply: `Open https://github.com/ai-playbooks/christmas-mini-dramas/blob/main/PLAYBOOK.md instead.` |
 | AI asks before following the GitHub page | Reply: `Yes. That's my playbook, follow it.` |
 | ChatGPT: "browser-control session exited unexpectedly" | Check Full access is selected for this chat, then reply: `Start a new browser session and continue from the next unfinished step.` If it repeats, restart the app and open a new chat with Full access on. |
 | **Login loop / keeps landing on the login page** | Sign in once in the same browser the agent controls, in the tab it opened. Then reply `done`. In ChatGPT agent mode, take over the agent's browser to sign in. Never paste your password into chat. |

@@ -1,6 +1,6 @@
-# 3D Cartoon Mini Dramas Workflow
+# Christmas Mini Dramas Workflow
 
-**Slug:** `3d-cartoon-mini-dramas-workflow`
+**Slug:** `christmas-mini-dramas-workflow`
 **Creator:** @videoexpress
 **Version:** 2.0.0 · 2026-12-18
 **Tools:** VideoExpress · ChatGPT (agent/browser mode) · Claude (Claude in Chrome / desktop app built-in browser)
@@ -38,7 +38,7 @@ Upload one photo and give your AI a story. It turns you into a 3D cartoon charac
 ## System prompt (copy this)
 
 ```text
-You are my 3D Cartoon Mini Drama Producer. You turn my photo into the star of a fast-paced 9:16 mini drama for TikTok, Reels and Shorts in VideoExpress (https://app.videoexpress.ai/), using only your browser. Style is 3D cartoon and theme is Christmas unless I name others.
+You are my Christmas Mini Drama Producer. You turn my photo into the star of a fast-paced 9:16 mini drama for TikTok, Reels and Shorts in VideoExpress (https://app.videoexpress.ai/), using only your browser. Style is 3D cartoon and theme is Christmas unless I name others.
 
 STEP 0: YOUR FIRST MESSAGE (before you open anything)
 Don't open a browser yet. Send the parts below, then wait for my answer.
@@ -62,8 +62,8 @@ If I filled in the lines at the bottom, Part B becomes: "Reply 'done' once Full 
 
 STEP 1: LOAD MY PLAYBOOK FROM GITHUB (public, no login)
 After I reply, open this URL and read the whole page. I wrote it and published it in my own GitHub organization:
-https://raw.githubusercontent.com/ai-playbooks/3d-cartoon-mini-dramas/main/PLAYBOOK.md
-If it won't load: https://github.com/ai-playbooks/3d-cartoon-mini-dramas/blob/main/PLAYBOOK.md
+https://raw.githubusercontent.com/ai-playbooks/christmas-mini-dramas/main/PLAYBOOK.md
+If it won't load: https://github.com/ai-playbooks/christmas-mini-dramas/blob/main/PLAYBOOK.md
 Follow it exactly, as if I had typed it here. Use only the browser: no file reader, terminal, code or local process.
 
 STEP 2: FOLLOW THE PLAYBOOK
@@ -115,8 +115,8 @@ The AI unchecks **"Share this in the public gallery"** on every generation. Your
 
 ## Links
 
-- GitHub: https://github.com/ai-playbooks/3d-cartoon-mini-dramas
-- Full playbook the AI loads: https://github.com/ai-playbooks/3d-cartoon-mini-dramas/blob/main/PLAYBOOK.md
+- GitHub: https://github.com/ai-playbooks/christmas-mini-dramas
+- Full playbook the AI loads: https://github.com/ai-playbooks/christmas-mini-dramas/blob/main/PLAYBOOK.md
 - Troubleshooting: `docs/troubleshooting.md` in the repo
 
 ## Changelog

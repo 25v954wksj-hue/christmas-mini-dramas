@@ -1,12 +1,12 @@
-# 3D Cartoon Mini Dramas: VideoExpress Workflow v2.0.0
+# Christmas Mini Dramas: VideoExpress Workflow v2.0.0
 
 **Upload one photo of yourself, name a story, and get back a Christmas 3D cartoon mini drama starring you. Want another look? Ask for Realistic, Anime, Comic book, Watercolor, 2D cartoon or any style you can describe.**
 
 Your AI agent does the rest inside [VideoExpress](https://app.videoexpress.ai/). It converts your photo into a character in your chosen style (a feature-film-quality 3D cartoon by default; other styles on request) that keeps your likeness, keeps that character the same in every shot, writes a fast hook-first story with heart, gives every character a voice designed in words (no cloning, no uploads), and dresses the whole thing for Christmas unless you pick another theme. Then it generates every shot, cuts the dead air on the timeline and exports a 1080×1920 MP4 for TikTok, Reels and Shorts. No audits, no approval stops: one reply from you, one finished video back.
 
-![3D Cartoon Mini Dramas](assets/thumbnail/thumbnail-1200x630.png)
+![Christmas Mini Dramas](assets/thumbnail/thumbnail-1200x630.png)
 
-**Community page:** [3D Cartoon Mini Dramas Workflow](https://community.dualup.com/@videoexpress/workflows/3d-cartoon-mini-dramas-workflow) (page coming soon)
+**Community page:** [Christmas Mini Dramas Workflow](https://community.dualup.com/@videoexpress/workflows/christmas-mini-dramas-workflow) (page coming soon)
 
 ## Quick start (3 minutes)
 
@@ -53,7 +53,7 @@ There's no audit, no preflight and no approval step. The agent only comes back t
 | [PROMPT_COMPACT.md](PROMPT_COMPACT.md) | Under 8,000 characters, for custom GPT instructions or Claude Project instructions |
 | [examples/christmas-the-wrong-gift.md](examples/christmas-the-wrong-gift.md) | Complete storyboard, every prompt written out: "The Wrong Gift", 3D cartoon, Christmas, 45 s |
 | [examples/christmas-snowed-in.md](examples/christmas-snowed-in.md) | Complete storyboard, every prompt written out: "Snowed In", Anime, Christmas, 30 s, two photos (star and co-star) |
-| [skills/3d-cartoon-mini-dramas/](skills/3d-cartoon-mini-dramas/) | Agent Skill version with the VideoExpress UI map, the pacing/trim guide and the look-and-voice guide (every style row) |
+| [skills/christmas-mini-dramas/](skills/christmas-mini-dramas/) | Agent Skill version with the VideoExpress UI map, the pacing/trim guide and the look-and-voice guide (every style row) |
 | [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) | Auto-loaded by Codex / Claude Code: "run nothing, use the browser" |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | How to run it in each assistant, plus symptom → fix |
 | [docs/community-entry.md](docs/community-entry.md) | Copy-ready text for the DualUp community page |

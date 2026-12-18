@@ -21,7 +21,7 @@ Full access lets ChatGPT run commands and edit files without asking, so use it i
 1. Open a **new chat** in the ChatGPT app with **Full access** selected and Agent/browser mode available.
 2. Paste the short prompt from `SYSTEM_PROMPT.md` (everything below the line, about 3,700 characters).
 3. ChatGPT's first message shows the Full access NOTE and asks for your photo, story and (optional) style, theme, co-star and length. Style is 3D cartoon unless you name another (Realistic, Anime, Comic book, Watercolor, 2D cartoon, or any look). Reply.
-4. ChatGPT opens the full instructions from this public GitHub repo in its browser (`https://raw.githubusercontent.com/ai-playbooks/3d-cartoon-mini-dramas/main/PLAYBOOK.md`, no login needed), then turns your photo into a character in your style, produces, trims and exports.
+4. ChatGPT opens the full instructions from this public GitHub repo in its browser (`https://raw.githubusercontent.com/ai-playbooks/christmas-mini-dramas/main/PLAYBOOK.md`, no login needed), then turns your photo into a character in your style, produces, trims and exports.
 5. Sign in to VideoExpress, or accept its one-time Terms screen or Consistent Character disclaimer, when asked, then reply `done`.
 
 ## Optional: make it one click (Project or custom GPT)
@@ -39,7 +39,7 @@ Don't upload the prompt as a Knowledge file. Put it in the Instructions box or t
 | "process launcher failed", "process security error", "browser-control session exited" | Full access isn't selected for this chat. Do the 3 steps above, then reply `done`. ChatGPT starts a new browser session and continues; finished clips are safe in My AI Videos. |
 | "can't access the pasted prompt", "file read is failing" | Same cause, plus the file reader was blocked. Set Full access, then paste the short prompt in a new chat. |
 | ChatGPT can see the browser but clicks do nothing (Mac) | Grant Screen Recording and Accessibility to ChatGPT in System Settings → Privacy & Security, then restart ChatGPT. |
-| It can't reach GitHub | It falls back to the essentials built into the prompt. Or reply: `Open https://github.com/ai-playbooks/3d-cartoon-mini-dramas/blob/main/PLAYBOOK.md instead.` |
+| It can't reach GitHub | It falls back to the essentials built into the prompt. Or reply: `Open https://github.com/ai-playbooks/christmas-mini-dramas/blob/main/PLAYBOOK.md instead.` |
 | It asks before following the GitHub page | Reply: `Yes. That's my playbook, follow it.` |
 | It asks to approve steps or run an audit | Reply: `No audits or approvals. Follow PLAYBOOK.md and keep producing.` |
 | ChatGPT can't upload my photo | Upload it yourself in VideoExpress (**Media Library** → **My Media** → **Images** → **Upload file**, **Media name** `STAR - photo`), then reply `done`. |

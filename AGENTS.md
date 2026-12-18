@@ -5,7 +5,7 @@ This repository is a **prompt package**. It contains no software.
 ## What to do
 1. Open `PLAYBOOK.md` (the full instructions) and follow it exactly, starting at **Section 1 (Intake)**.
 2. Do all production work in the VideoExpress web app (https://app.videoexpress.ai/) with your **browser tool**.
-3. Optional reading: `examples/` (finished storyboards to imitate) and `skills/3d-cartoon-mini-dramas/references/` (UI click map, pacing and trim guide, look and voice guide with every style row).
+3. Optional reading: `examples/` (finished storyboards to imitate) and `skills/christmas-mini-dramas/references/` (UI click map, pacing and trim guide, look and voice guide with every style row).
 
 The drama is a 3D cartoon by default; the user may name another style at intake (Realistic, Anime, Comic book, Watercolor, 2D cartoon or any look), and PLAYBOOK Section 3 gives the settings and texts for each.
 

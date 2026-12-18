@@ -1,11 +1,11 @@
 ---
-name: 3d-cartoon-mini-dramas
+name: christmas-mini-dramas
 description: Turn the user's photo into a character in the style they choose (3D cartoon by default; Realistic, Anime, Comic book, Watercolor, 2D cartoon or any look on request) and produce a fast-paced vertical 9:16 mini drama (Christmas by default) end to end in the VideoExpress web app with a browser: story, photo-to-character, consistent shots, prompt-designed voices, dead-air trim and FullHD export. Use when the user asks for a cartoon, 3D, anime, animated or realistic mini drama, short drama or TikTok/Reels/Shorts drama starring themselves, a Christmas cartoon of themselves, or a VideoExpress mini drama.
 ---
 
-# 3D Cartoon Mini Drama Producer in VideoExpress
+# Christmas Mini Drama Producer in VideoExpress
 
-The full recipe is `../../PLAYBOOK.md` at the repository root (public URL: https://raw.githubusercontent.com/ai-playbooks/3d-cartoon-mini-dramas/main/PLAYBOOK.md). Follow it exactly. It is self-contained.
+The full recipe is `../../PLAYBOOK.md` at the repository root (public URL: https://raw.githubusercontent.com/ai-playbooks/christmas-mini-dramas/main/PLAYBOOK.md). Follow it exactly. It is self-contained.
 
 The drama is a 3D cartoon by default. If the user names another style (Realistic, Anime, Comic book, Watercolor, 2D cartoon or any look), use that style's row from PLAYBOOK Section 3 for the whole drama.
 

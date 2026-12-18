@@ -1,15 +1,15 @@
 # Putting v2.0.0 on GitHub
 
-Repo: https://github.com/ai-playbooks/3d-cartoon-mini-dramas
+Repo: https://github.com/ai-playbooks/christmas-mini-dramas
 
 The repo exists in the `ai-playbooks` organization and is **public** (switched on 2026-12-18), so the short prompt can load `PLAYBOOK.md` from the raw link without a login.
 
-This is the first release of the repo: 3D Cartoon Mini Dramas, 3D cartoon by default with other styles (Realistic, Anime, Comic book, Watercolor, 2D cartoon, any look) on request.
+This is the first release of the repo: Christmas Mini Dramas, 3D cartoon by default with other styles (Realistic, Anime, Comic book, Watercolor, 2D cartoon, any look) on request.
 
 ## (a) The repo: file tree
 
 ```
-3d-cartoon-mini-dramas/
+christmas-mini-dramas/
 ├── README.md               ← start here (what it does, quick start)
 ├── SYSTEM_PROMPT.md        ← the short copy-paste prompt (loads PLAYBOOK.md from GitHub)
 ├── PLAYBOOK.md             ← the full instructions the AI reads from GitHub
@@ -34,7 +34,7 @@ This is the first release of the repo: 3D Cartoon Mini Dramas, 3D cartoon by def
 │   ├── christmas-the-wrong-gift.md
 │   └── christmas-snowed-in.md
 └── skills/
-    └── 3d-cartoon-mini-dramas/
+    └── christmas-mini-dramas/
         ├── SKILL.md
         └── references/
             ├── videoexpress-ui-map.md     ← exact VideoExpress controls
@@ -42,13 +42,13 @@ This is the first release of the repo: 3D Cartoon Mini Dramas, 3D cartoon by def
             └── cartoon-look-and-voice.md  ← per-style look, theme kit, voice lines
 ```
 
-Upload **everything inside the `3d-cartoon-mini-dramas/` folder**. The folder is the source of truth if this tree and the folder ever differ. Never upload a real photo of anyone: the examples describe their photos in words.
+Upload **everything inside the `christmas-mini-dramas/` folder**. The folder is the source of truth if this tree and the folder ever differ. Never upload a real photo of anyone: the examples describe their photos in words.
 
 ## (b) Option 1: GitHub website (no terminal)
 
-1. Open https://github.com/ai-playbooks/3d-cartoon-mini-dramas.
-2. Click **Add file → Upload files** (on an empty repo: **uploading an existing file**). Drag in everything from the `3d-cartoon-mini-dramas/` folder: the files *and* the `assets`, `docs`, `examples` and `skills` folders. GitHub keeps the folder structure.
-3. Commit message: `v2.0.0: 3D Cartoon Mini Dramas`. Click **Commit changes**.
+1. Open https://github.com/ai-playbooks/christmas-mini-dramas.
+2. Click **Add file → Upload files** (on an empty repo: **uploading an existing file**). Drag in everything from the `christmas-mini-dramas/` folder: the files *and* the `assets`, `docs`, `examples` and `skills` folders. GitHub keeps the folder structure.
+3. Commit message: `v2.0.0: Christmas Mini Dramas`. Click **Commit changes**.
 4. Check the tree on GitHub against section (a).
 5. **Tag:** **Releases → Draft a new release → Choose a tag →** type `v2.0.0` → **Create new tag** → title `v2.0.0` → **Publish release**.
 6. Switch the repo to public (see the top of this file) when you are ready to share the prompt.
@@ -57,14 +57,14 @@ Upload **everything inside the `3d-cartoon-mini-dramas/` folder**. The folder is
 
 ## (b) Option 2: terminal
 
-Run these one at a time from inside the `3d-cartoon-mini-dramas/` folder.
+Run these one at a time from inside the `christmas-mini-dramas/` folder.
 
 ```bash
 git init
 ```
 
 ```bash
-git remote add origin https://github.com/ai-playbooks/3d-cartoon-mini-dramas.git
+git remote add origin https://github.com/ai-playbooks/christmas-mini-dramas.git
 ```
 
 ```bash
@@ -78,7 +78,7 @@ git status
 Check that no photo of a real person is listed, then commit:
 
 ```bash
-git commit -m "v2.0.0: 3D Cartoon Mini Dramas"
+git commit -m "v2.0.0: Christmas Mini Dramas"
 ```
 
 ```bash
@@ -92,7 +92,7 @@ git push -u origin main
 Tag the release:
 
 ```bash
-git tag -a v2.0.0 -m "v2.0.0: 3D Cartoon Mini Dramas"
+git tag -a v2.0.0 -m "v2.0.0: Christmas Mini Dramas"
 ```
 
 ```bash
@@ -103,9 +103,9 @@ If the folder is already a git repository, skip `git init`, and skip `git remote
 
 ## (c) Add the DualUp community page
 
-Page (new entry): https://community.dualup.com/@videoexpress/workflows/3d-cartoon-mini-dramas-workflow
+Page (new entry): https://community.dualup.com/@videoexpress/workflows/christmas-mini-dramas-workflow
 
-1. Create a new workflow entry with the slug `3d-cartoon-mini-dramas-workflow`.
+1. Create a new workflow entry with the slug `christmas-mini-dramas-workflow`.
 2. Paste the content of **`docs/community-entry.md`**, including the full system prompt in its code block.
 3. Set **Version** to `2.0.0`.
 4. Set the title, short description and tags from the top of `docs/community-entry.md`.

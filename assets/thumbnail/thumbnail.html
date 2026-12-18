@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D Cartoon Mini Dramas</title>
+<title>Christmas Mini Dramas</title>
 <style>
   :root{--night:#0b1633;--cranberry:#c8283f;--pine:#1f7a52;--gold:#f2b84b;--cream:#f7ecd9;}
   html,body{margin:0;background:var(--night);height:100%;overflow:hidden}
@@ -13,7 +13,7 @@
 <body>
 <canvas id="c" width="1200" height="630"></canvas>
 <script>
-// Abstract "3D Cartoon Mini Dramas" hook: a snowy Christmas night, a drifting strip of
+// Abstract "Christmas Mini Dramas" hook: a snowy Christmas night, a drifting strip of
 // story frames (a gentle sway) with rounded cartoon characters, a warm fireplace glow and a twinkling
 // string of fairy lights. Loops every 3.6 s. Deterministic: pass ?t=seconds to render
 // a specific moment (used for PNG/GIF/MP4 capture).
@@ -21,7 +21,7 @@ const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const W=cv.width,H=cv.height,LOOP=3.6,TAU=Math.PI*2;
 const qs=new URLSearchParams(location.search);
 const fixedT=qs.has('t')?parseFloat(qs.get('t')):null;
-const TITLE=qs.get('title')||'3D CARTOON MINI DRAMAS';
+const TITLE=qs.get('title')||'CHRISTMAS MINI DRAMAS';
 const SUB=qs.get('sub')||'your photo · a 3D Christmas mini drama · 45 seconds';
 // Christmas palette: cranberry red, pine green, warm gold, cream, deep blue night
 const PAL={cranberry:[200,40,63],pine:[31,122,82],gold:[242,184,75],cream:[247,236,217],blue:[22,44,96]};
