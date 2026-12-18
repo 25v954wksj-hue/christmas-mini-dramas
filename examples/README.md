@@ -1,20 +1,35 @@
 # Example packs
 
-Copy-ready reference productions built exactly to `PLAYBOOK.md`: same shot math, style rows, prompt templates and pacing rules. Each prompt is written out in full, with the style tag and the Character Bible text spelled out every time, so nothing has to be filled in.
+Copy-ready productions built exactly to `PLAYBOOK.md`: same shot math, style rows, theme kit, prompt templates and pacing rules. Every prompt is written out in full, with the STYLE TAG, THEME TAG, Character Bible lines, VOICE lines and AVOID LINE spelled out every time, so nothing has to be filled in. The people in them are invented; their "photos" are described in words.
 
-| Pack | Style | Image Type / Creative mode | Length | Shots |
-|---|---|---|---|---|
-| [realistic-the-last-delivery.md](realistic-the-last-delivery.md) | Realistic | Photorealistic (Cinematic) / OFF | 45 s | 15 |
-| [3d-hold-the-line.md](3d-hold-the-line.md) | 3D | 3D / ON | 30 s | 10 |
-| [2d-office-heist.md](2d-office-heist.md) | 2D | 2D / ON | 30 s | 10 |
+| Pack | File | Style | Theme | Length | Shots | Cast |
+|---|---|---|---|---|---|---|
+| The Wrong Gift | [christmas-the-wrong-gift.md](christmas-the-wrong-gift.md) | 3D cartoon | Christmas | 45 s | 15 | JESS (photo), NANA ROSE, COUSIN DEV, PUDDING the corgi |
+| Snowed In | [christmas-snowed-in.md](christmas-snowed-in.md) | Anime | Christmas | 30 s | 10 | MAYA (photo), OWEN (co-star photo), BISCUIT the beagle |
 
-## How to use them
+## How to use
 
-- **The AI producer** can imitate these to see the expected quality and density: a hook in S01, one action and at most one ≤8-word line per shot, motion from the first frame, a twist at about 70%, and a payoff ending. The workflow does not require reading these files.
-- **A person** can paste a pack into VideoExpress shot by shot, field for field:
-  1. Make the character reference images and save each one with **+ Consistent Character**.
-  2. For each shot, set the settings from the pack's table, paste the **Image Prompt**, click **Create Image**, paste the **Video and Audio Prompt**, set **Manual Video Length** (4 s or 5 s), uncheck the public gallery, then click **Create Video**.
-  3. Assemble S01→S[N] on track 1, click **Auto Align Clips**, trim each clip to its listed target, align again, then Save and Export.
-- **New stories:** keep the structure, then swap the Character Bible, locations and beats.
+1. **Upload your photo** in VideoExpress: **Media Library** → **My Media** → **Images** → **Upload file**, Media name `STAR - photo` (and `COSTAR - photo` for a second adult who agreed to it).
+2. **Build your character** per `PLAYBOOK.md` Section 4: Stylize Character in your style, then a chest-up anchor saved to **My AI Images**. Rewrite the pack's Character Bible face part and VOICE age from your own photo, then use your lines everywhere the pack uses its STAR's.
+3. **Paste the prompts** shot by shot: set the pack's settings and slots, paste the **Image Prompt**, **Create Image**, paste the **Video and Audio Prompt**, set **Manual Video Length** (5 s dialogue, 4 s silent), uncheck the public gallery, **Create Video** once. Then assemble S01 onward, trim to the pack's **Trim s** column (Section 7c), Save and Export.
 
-Trim targets add up to roughly the target length (≈ 44.6 s, 29.6 s and 29.4 s). Generated clips vary, so trim by what's actually on screen and use the targets as a guide.
+## Other styles
+
+Each pack is one row of the `PLAYBOOK.md` Section 3 table. To make it in another style, swap that row everywhere: the **Stylize Character** preset, the **Image Type** (set before ticking **Use Creative mode**), the STYLE NOUN, the STYLE TAG at the start of every Image Prompt, the STYLE TAG SHORT in every Video and Audio Prompt, the AVOID LINE (that row's STYLE AVOID + the COMMON AVOID) at the end of every Image Prompt, and the likeness clause in the anchors. For Realistic also swap the VOICE closing clause and the MOUTH CLAUSE and drop "shape language" from the Bible lines. Story, Bible, Short Tags and lines stay the same.
+
+## Other themes
+
+A theme is a kit with the same fields as the Christmas kit in `PLAYBOOK.md` Section 2a. Swap the THEME TAG after the STYLE TAG, the THEME CUE after the STYLE TAG SHORT, and the wardrobe, sets, props, light and sound in the Bible lines and shots. A filled Halloween kit (family-friendly: costumes and fun, never horror):
+
+- **Story:** costume parties, trick-or-treating, pumpkin carving, neighbourly rivalry, friendly spooks that turn out sweet.
+- **Wardrobe:** homemade costumes (a cardboard robot, a bedsheet ghost with the face uncovered, a felt pumpkin suit, a cape and paper crown), striped knee socks, an orange knit cardigan, a black velvet witch hat, a plaid shirt with a straw scarecrow hat. Masks and face paint never cover the mouth of anyone who speaks. Each character's costume differs visibly in colour from the others'. Costumes carry patterns, never words.
+- **Sets:** a front porch lined with carved pumpkins; a kitchen mid-pumpkin-carving; a leafy suburban street at dusk with glowing windows; a pumpkin patch; a living room set for a costume party.
+- **Props:** a carved jack-o'-lantern, a candy bowl, a trick-or-treat bucket shaped like a pumpkin, a pumpkin-carving scoop, paper bats on string, a plastic skeleton decoration, a caramel apple, a fake cobweb. Name each hero prop once; decorations stay background dressing.
+- **Light:** flickering orange jack-o'-lantern glow and warm porch lights against cool violet dusk; a low full moon. Colour script: hook and conflict cooler with longer shadows, the twist brings in one warm pumpkin glow, heart beat and payoff go full warm orange.
+- **Palette:** pumpkin orange, deep purple, moss green, candy-corn yellow, with ink-blue night outside.
+- **Sound:** dry leaves crunching underfoot, wind through bare branches, a creaking porch step, candy rattling in a bucket, a pumpkin lid scraping off, a door knocker thudding, an owl hooting in a visible tree. Every effect is tied to a source the camera can see.
+- **THEME TAG (Halloween):**
+```
+Playful Halloween world: glowing carved pumpkins, paper bats and soft fake cobwebs, crunchy autumn leaves, a palette of pumpkin orange, deep purple, moss green and candy-corn yellow, warm flickering pumpkin glow against cool violet dusk. Costumes, candy wrappers, signs and decorations are plain or simply patterned, with no letters, numbers or logos.
+```
+- **THEME CUE (Halloween):** `Playful Halloween scene.`
