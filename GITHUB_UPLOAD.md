@@ -2,7 +2,7 @@
 
 Repo: https://github.com/ai-playbooks/3d-cartoon-mini-dramas
 
-The repo exists in the `ai-playbooks` organization and is **private** until the owner switches it to public. **Switch it to public before you share the prompt** (repo **Settings** → **Danger Zone** → **Change visibility** → public). The prompt loads `PLAYBOOK.md` from the raw GitHub URL without a login, so while the repo is private the agent can't read it and falls back to the short essentials built into the prompt.
+The repo exists in the `ai-playbooks` organization and is **public** (switched on 2026-12-18), so the short prompt can load `PLAYBOOK.md` from the raw link without a login.
 
 This is the first release of the repo: 3D Cartoon Mini Dramas, 3D cartoon by default with other styles (Realistic, Anime, Comic book, Watercolor, 2D cartoon, any look) on request.
 
