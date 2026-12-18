@@ -121,6 +121,14 @@ Push the two or three most distinctive features a little and simplify the rest. 
 NAME — [adult age band] [man/woman/creature]: [face shape], [hair: colour, style, hairline], [brows], [eye shape and colour], [nose], [mouth or signature smile], [skin tone with undertone], [glasses / facial hair / freckles / marks]; wearing [exact outfit, garment by garment, with colours, no logos]; signature detail: [one item]; [round / square / angular] shape language.
 ```
 
+**UPPER-BODY Bible line** (the second fixed line per named person, written once right under the full line): the same words, cut to what shows from mid-chest up: hair, face, marks, the top garment(s) with colours and accessories worn above the chest (scarf, hat, pin, glasses, earrings), the signature detail if it is worn above the chest, and the shape-language ending (left out for Realistic, as in the full line). Drop trousers, skirts, leggings, socks, slippers, shoes and boots; change nothing else.
+```
+NAME — [same face and hair words]; wearing [top garment(s) only, with colours]; signature detail: [the same item, if worn above the chest]; [round / square / angular] shape language.
+```
+Example: `JESS — woman in her early 30s: soft oval face with a rounded chin, shoulder-length wavy chestnut-brown hair with a side part, thick gently arched dark brows, warm hazel almond-shaped eyes, small straight nose, wide smile with a dimple on the left cheek, light olive skin with a warm undertone, small gold stud earrings; wearing a cranberry-red cable-knit sweater with a cream snowflake band; signature detail: a gold star pin on her collar; round shape language.`
+
+**Which line goes where.** The UPPER-BODY line goes in the character anchor prompt and in every close-up, extreme close-up, medium close-up and over-the-shoulder Image Prompt. Close-up, extreme close-up and medium close-up prompts (and the anchor) also add `Framed from mid-chest up, legs and feet out of frame.` right after the character lines. The full line, with the lower outfit, goes only in medium, medium-wide and wide shots. Why (live test, 2026-12-18): a close-up prompt whose Bible line named trousers and boots, with a full-body anchor as reference, came out full-body, head to boots, and so did the anchor itself. Anchor check: if the chosen anchor is not chest-up, regenerate it once. An animal sidekick keeps only the full line (its anchor is full body, sitting).
+
 **Short Tag** (6 to 14 words; used in video prompts):
 ```
 NAME (the [hair] [man/woman] in the [top garment])
@@ -161,6 +169,12 @@ Only if the story asks for a child: `VOICE KID = a girl's voice, about nine year
 
 Prompt length: a dialogue video prompt lands at about 130 to 170 words; hard maximum 180. Silent prompts stay under 120 words.
 
+**No text on screen.** Every video prompt closes with `No music. No subtitles. No on-screen text.`, and the words "subtitles" or "captions" appear nowhere else, with one exception. In the live test (2026-12-18) one spoken 9:16 clip still came back with a garbled subtitle drawn into the picture by the video model. So before assembly, play or scrub every spoken clip; if any letters or a caption appear, regenerate that clip once with the dialogue kept word for word and this sentence added right after the spoken line, before the Sound line:
+```
+The words are heard only, never shown: no captions, no subtitles, no lettering anywhere in the frame.
+```
+That one regeneration may run a few words over the 180-word maximum (up to about 185); never cut the VOICE line, the Short Tags or the closing clause to make room.
+
 ## 8. Off-style tells (regenerate the image once if you see one)
 
 For 3D cartoon (the default):
@@ -175,6 +189,7 @@ For 3D cartoon (the default):
 - Bobblehead or toddler proportions on an adult, or a child drawn as a toddler.
 - An empty, clean CG void instead of a lived-in set.
 - Malformed hands, an extra person, or readable letters on cards, sweaters or signs.
+- A close-up, extreme close-up or medium close-up that came out full-body (head to boots). First check the prompt used the UPPER-BODY Bible line and `Framed from mid-chest up, legs and feet out of frame.`, and that the anchor is chest-up.
 
 For every other style: the image is not in your chosen style (for Realistic: cartoonish or waxy; for drawn styles: photoreal or 3D-render), mixed styles in one frame, an off-model or generic face, the STAR's likeness lost, toddler proportions on an adult, malformed hands, an extra person, or readable letters. Your row's STYLE AVOID lists what to watch for.
 

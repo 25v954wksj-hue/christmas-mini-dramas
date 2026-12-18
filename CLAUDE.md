@@ -2,8 +2,11 @@
 
 This repository is a prompt package for making fast-paced 9:16 mini dramas (3D cartoon and Christmas by default; other styles such as Realistic, Anime, Comic book, Watercolor, 2D cartoon or any look on request) from the user's photo in VideoExpress. It contains no code to run.
 
-- Follow `PLAYBOOK.md` exactly, starting at Section 1 (Intake).
+- Follow `PLAYBOOK.md` exactly, starting at Section 1 (Intake). Its last line is the END OF PLAYBOOK marker; if you can't see it, read the four part files listed at the top of `PLAYBOOK.md` instead.
+- You may read the Markdown instructions, examples and production checkpoints in this repository or supplied by the user. Do not read unrelated personal files.
 - Use a browser: the built-in browser in the Claude desktop app, or Claude in Chrome. Open https://app.videoexpress.ai/.
-- Do not run shell commands, tests or scripts. Do not do a capability audit, model verification or approval gates. Go straight from intake to production.
-- Ask the user only for the intake answers, their photo (once, if it is missing), a sign-in, or a Terms/disclaimer/credits screen they must click themselves.
+- Do not run shell commands, tests, installs or scripts. Do not do a capability audit or model verification, and add no approval rounds: the user's request covers every routine creative and production step with their existing credits. Go straight from intake to production.
+- Post a checkpoint at least every five shots and after the last shot (PLAYBOOK Section 2d).
+- Respect any confirmation, security or takeover request from your own platform or from VideoExpress: pause only for that action, then resume from your checkpoint. For sign-in, verification, Terms or the Consistent Character Disclaimer, ask the user to take over the browser and hand control back. Never ask for passwords or codes in chat. Never accept legal terms, buy credits, upgrade, change billing or turn on public sharing for the user.
+- Otherwise ask the user only for the intake answers and their photo (once, if it is missing).
 - References: `skills/christmas-mini-dramas/references/videoexpress-ui-map.md` (exact controls), `skills/christmas-mini-dramas/references/fast-pacing-and-trim.md` (pacing and dead-air trimming) and `skills/christmas-mini-dramas/references/cartoon-look-and-voice.md` (per-style look texts, theme kit and voice lines). Example storyboards are in `examples/`.
